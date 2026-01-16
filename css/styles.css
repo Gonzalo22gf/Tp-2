@@ -1,0 +1,300 @@
+/*Gonzalo Café -- Styles*/
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1f2430;
+  --text: #f3f5f7;
+  --muted: #b6bcc7;
+  --primary: #f4b266;
+  --primary-2: #ffd7a1;
+  --border: rgba(255, 255, 255, 0.10);
+
+  --radius: 16px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Reset base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+:root { color-scheme: dark; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(244,178,102,.10), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255,215,161,.08), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--primary); }
+
+/* Helpers */
+.Gonzalo-muted { color: var(--muted); }
+
+/* Tipografía */
+.Gonzalo-title {
+  font-size: clamp(2rem, 2.2vw + 1.2rem, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.Gonzalo-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.Gonzalo-h2 {
+  font-size: 1.6rem;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.Gonzalo-h3 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+/* Navbar */
+.Gonzalo-navbar {
+  background: rgba(23, 26, 33, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.Gonzalo-brand {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--text) !important;
+}
+.Gonzalo-brand:hover { color: var(--primary) !important; }
+
+/* Nav links */
+.navbar .nav-link {
+  color: var(--muted) !important;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+.navbar .nav-link:hover {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+.navbar .nav-link.active {
+  color: var(--bg) !important;
+  background: var(--primary);
+}
+
+/* Toggler */
+.navbar-toggler { border-color: rgba(255,255,255,.18) !important; }
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.15rem rgba(244,178,102,.18) !important;
+}
+.navbar-toggler-icon { filter: invert(1) brightness(1.2); }
+
+/* Botones */
+.Gonzalo-btn {
+  background: var(--primary);
+  color: var(--bg) !important;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(244,178,102,.18);
+}
+.Gonzalo-btn:hover { background: var(--primary-2); }
+
+.Gonzalo-btn-outline {
+  background: transparent;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+.Gonzalo-btn-outline:hover {
+  border-color: rgba(244,178,102,.6);
+  color: var(--primary) !important;
+}
+
+/* Layout */
+.Gonzalo-hero { padding: 56px 0 28px; }
+.Gonzalo-section { padding: 64px 0; }
+.Gonzalo-cta {
+  padding: 44px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,.02);
+}
+.Gonzalo-pagehead { padding: 56px 0 24px; }
+
+.Gonzalo-section__head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+/* Hero */
+.Gonzalo-pill {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  border-radius: 999px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  font-size: .95rem;
+}
+
+.Gonzalo-hero__img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  object-fit: cover;
+  width: 100%;
+  max-height: 440px;
+}
+
+/* Métricas */
+.Gonzalo-metric {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255,255,255,.03);
+}
+.Gonzalo-metric__num {
+  display: block;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+.Gonzalo-metric__txt {
+  display: block;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* Cards */
+.card { background: transparent; border: none; }
+
+.Gonzalo-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(31,36,48,.60);
+  box-shadow: 0 10px 22px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+.Gonzalo-card__img {
+  height: 210px;
+  object-fit: cover;
+}
+
+.Gonzalo-card .card-body { padding: 18px; }
+
+/* Panel / Menú */
+.Gonzalo-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(23,26,33,.75);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.Gonzalo-panel--featured {
+  border-color: rgba(244,178,102,.45);
+  background: linear-gradient(
+    180deg,
+    rgba(244,178,102,.08),
+    rgba(23,26,33,.75)
+  );
+}
+
+.Gonzalo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(244,178,102,.18);
+  border: 1px solid rgba(244,178,102,.35);
+  color: var(--primary-2);
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+/* Menú lista */
+.Gonzalo-menu {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.Gonzalo-menu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.Gonzalo-menu li:last-child { border-bottom: 0; }
+.Gonzalo-menu span:last-child {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Brunch items */
+.Gonzalo-item {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.Gonzalo-price {
+  margin-top: 8px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* Footer */
+.Gonzalo-footer {
+  padding: 34px 0;
+  border-top: 1px solid var(--border);
+  background: rgba(23,26,33,.65);
+}
+
+.Gonzalo-footer__bottom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* Listas */
+.Gonzalo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+.Gonzalo-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.Gonzalo-list li:last-child { border-bottom: 0; }
+.Gonzalo-list a { color: var(--muted); }
+.Gonzalo-list a:hover { color: var(--primary); }
+
+/* Responsive */
+@media (max-width: 576px) {
+  .Gonzalo-section { padding: 44px 0; }
+  .Gonzalo-pagehead { padding: 44px 0 20px; }
+  .Gonzalo-hero__img { max-height: 320px; }
+}
